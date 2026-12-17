@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t">
+  <title id="t">ほうりちゃん(ルールと法律のふくろう博士)</title>
+  <ellipse cx="100" cy="193" rx="52" ry="6" fill="#000" opacity=".08"/>
+  <!-- ears -->
+  <path d="M48 52 L62 24 L84 46z" fill="#c9a7ff" stroke="#8a5cd6" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M152 52 L138 24 L116 46z" fill="#c9a7ff" stroke="#8a5cd6" stroke-width="4" stroke-linejoin="round"/>
+  <!-- body -->
+  <ellipse cx="100" cy="106" rx="62" ry="72" fill="#d9c0ff" stroke="#8a5cd6" stroke-width="5"/>
+  <ellipse cx="100" cy="132" rx="38" ry="40" fill="#f1e6ff"/>
+  <!-- glasses -->
+  <circle cx="74" cy="90" r="20" fill="#fff" stroke="#8a5cd6" stroke-width="4"/>
+  <circle cx="126" cy="90" r="20" fill="#fff" stroke="#8a5cd6" stroke-width="4"/>
+  <path d="M94 90 H106" stroke="#8a5cd6" stroke-width="4"/>
+  <circle cx="74" cy="92" r="8" fill="#2b3a55"/><circle cx="126" cy="92" r="8" fill="#2b3a55"/>
+  <circle cx="77" cy="89" r="3" fill="#fff"/><circle cx="129" cy="89" r="3" fill="#fff"/>
+  <path d="M93 108 L107 108 L100 122z" fill="#ffb347" stroke="#d98a1c" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="52" cy="112" rx="8" ry="5" fill="#ff9fb5" opacity=".8"/>
+  <ellipse cx="148" cy="112" rx="8" ry="5" fill="#ff9fb5" opacity=".8"/>
+  <!-- book -->
+  <rect x="58" y="144" width="84" height="40" rx="6" fill="#fff" stroke="#8a5cd6" stroke-width="4"/>
+  <path d="M100 144 V184" stroke="#8a5cd6" stroke-width="3"/>
+  <path d="M68 156 H92 M68 166 H92 M108 156 H132 M108 166 H132" stroke="#c9a7ff" stroke-width="3" stroke-linecap="round"/>
+</svg>

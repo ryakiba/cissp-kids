@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D8 ソフトウェア開発のセキュリティ | CISSPなかよしアカデミー</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/features.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img src="../../assets/characters/mamorun.svg" alt="">CISSPなかよしアカデミー</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="../../index.html">ホーム</a>
+      <a href="../../index.html#domains" aria-current="page">8つのドメイン</a>
+      <a href="../../glossary.html">用語集</a>
+      <a href="../../attacks.html">攻撃と対策</a>
+      <a href="../../quiz.html">クイズ</a>
+      <a href="../../characters.html">なかま</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../index.html">ホーム</a> › <a href="../../index.html#domains">8つのドメイン</a> › D8</p>
+  <h1>D8 ソフトウェア開発のセキュリティ <small>(試験の約10%)</small></h1>
+
+  <div class="say">
+    <img src="../../assets/characters/chippy.svg" alt="チップちゃん">
+    <div class="bubble">ソフトの「バグ」はワルバグの大好物!<b>作る流れの最初から</b>セキュリティを入れる「<b>シフトレフト</b>」がキーワードよ。</div>
+  </div>
+
+  <article class="lesson">
+    <h2>1. 開発の進め方(SDLC)</h2>
+    <div data-gloss="sdlc"></div>
+    <table class="simple">
+      <tr><th>モデル</th><th>特徴</th><th>セキュリティ面</th></tr>
+      <tr><td>ウォーターフォール</td><td>段階を順番に</td><td>計画的だが、後戻りに弱い</td></tr>
+      <tr><td>アジャイル</td><td>短い反復で改善</td><td>毎回の反復にセキュリティを組み込む</td></tr>
+      <tr><td>DevOps / DevSecOps</td><td>開発と運用の連携・自動化</td><td>CI/CDにテストを組み込む</td></tr>
+    </table>
+    <p>DevSecOpsの図解は <a href="../../glossary.html#devsecops">用語集</a> へ。</p>
+    <div class="box remember"><p class="label">⭐ おぼえよう</p><p><b>早い段階ほど、修正のコストが安い</b>。設計で脅威モデリング、実装でレビュー、テストで診断。</p></div>
+  </article>
+
+  <article class="lesson">
+    <h2>2. 安全なコーディング</h2>
+    <ul>
+      <li><b>入力検証</b>:信頼できない入力は<b>許可リスト</b>で検証(サーバ側で)</li>
+      <li><b>出力エンコード</b>:表示する時に無害化 → <a href="../../attacks.html#xss">XSS</a>対策</li>
+      <li><b>プリペアドステートメント</b>(バインド変数)→ <a href="../../attacks.html#sqli">SQLi</a>対策</li>
+      <li><b>認証・セッション管理</b>:推測できないセッションID、ログアウトで破棄。<a href="../../attacks.html#csrf">CSRF</a>トークン</li>
+      <li><b>エラー処理</b>:詳細なエラーを利用者に見せない。ログへ</li>
+      <li><b>秘密情報</b>:コードに直書きしない(<b>シークレット管理</b>)</li>
+      <li><b>メモリ安全</b>:<a href="../../attacks.html#bof">バッファオーバーフロー</a> → 境界チェック、メモリ安全な言語</li>
+      <li><b>競合状態</b>(TOCTOU:確認してから使うまでの隙)</li>
+    </ul>
+    <div data-attack="sqli"></div>
+    <div data-attack="xss"></div>
+    <p>代表的リスクの一覧が<b>OWASP Top 10</b>(例:アクセス制御の不備、暗号化の失敗、インジェクション、安全でない設計…)。</p>
+  </article>
+
+  <article class="lesson">
+    <h2>3. セキュリティテストの道具</h2>
+    <table class="simple">
+      <tr><th>名前</th><th>タイミング</th><th>見るもの</th></tr>
+      <tr><td>SAST</td><td>コーディング中</td><td>ソースコード(静的)</td></tr>
+      <tr><td>SCA</td><td>ビルド時</td><td>オープンソース部品の既知の脆弱性・ライセンス</td></tr>
+      <tr><td>DAST</td><td>動作中</td><td>動くアプリを外から攻撃的に</td></tr>
+      <tr><td>IAST</td><td>テスト中</td><td>アプリ内部で監視</td></tr>
+      <tr><td>ペンテスト</td><td>リリース前後</td><td>人による攻撃</td></tr>
+    </table>
+    <p><b>SBOM</b>(ソフトウェア部品表)で、使っている部品を把握 → <a href="../../attacks.html#supply-chain">サプライチェーン</a>対策。</p>
+  </article>
+
+  <article class="lesson">
+    <h2>4. 開発環境と変更管理</h2>
+    <div data-gloss="change-management"></div>
+    <ul>
+      <li><b>環境の分離</b>:開発 / テスト / 本番。本番データを開発で使わない(使うならマスキング)</li>
+      <li><b>職務分掌</b>:作る人とリリースする人は別。<b>ソースコード管理</b>(バージョン管理・アクセス制限)</li>
+      <li><b>コード署名</b>:配布物が本物で改ざんされていないと示す</li>
+      <li><b>成熟度モデル</b>:CMMI、BSIMM、OWASP SAMM</li>
+    </ul>
+  </article>
+
+  <article class="lesson">
+    <h2>5. API・データベース・外部委託</h2>
+    <table class="simple">
+      <tr><th>テーマ</th><th>要点</th></tr>
+      <tr><td>API</td><td>認証・認可、<b>レート制限</b>、入力検証、TLS、不要なデータを返さない</td></tr>
+      <tr><td>データベース</td><td><b>ACID</b>(原子性・一貫性・独立性・永続性)、最小権限、ビュー、ポリインスタンス(同じ情報を異なる機密度で)</td></tr>
+      <tr><td>ソフトウェア調達</td><td>契約でセキュリティ要件、<b>ソースコード預託(エスクロー)</b>、受入テスト</td></tr>
+      <tr><td>OSS</td><td>ライセンス(GPLなど)と脆弱性の確認</td></tr>
+      <tr><td>AI・自動化</td><td>入力・出力の検証、学習データ・モデルの保護</td></tr>
+    </table>
+    <div class="box cissp"><p class="label">🎓 CISSPでは</p><p>開発の問題は<b>「どの段階で」</b>に着目。<b>設計・要件</b>で防ぐのが最も効果的、という選択肢がよく正解。</p></div>
+  </article>
+
+  <details class="quiz"><summary>🧩 クイズ:SQLインジェクションの最も効果的な対策は?</summary><p>答え:<b>プリペアドステートメント(バインド変数)</b>。</p></details>
+  <details class="quiz"><summary>🧩 クイズ:OSS部品の既知の脆弱性を見つけるテストは?</summary><p>答え:<b>SCA</b>(ソフトウェア構成分析)。</p></details>
+  <details class="quiz"><summary>🧩 クイズ:セキュリティを開発の早い段階に組み込む考え方は?</summary><p>答え:<b>シフトレフト</b>。</p></details>
+
+  <div class="pager"><a class="btn" href="d7-operations.html">← D7 運用</a><a class="btn" href="../../index.html#domains">ホームへ →</a></div>
+</main>
+<footer class="site-footer"><div class="wrap">CISSPなかよしアカデミー(非公式の学習サイトです)</div></footer>
+<script src="../../js/diagram.js"></script>
+<script src="../../js/glossary-data.js"></script>
+<script src="../../js/attacks-data.js"></script>
+<script src="../../js/lesson.js"></script>
+</body>
+</html>

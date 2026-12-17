@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>セキュリティのきほん | CISSPなかよしアカデミー</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/features.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img src="../../assets/characters/mamorun.svg" alt="">CISSPなかよしアカデミー</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="../../index.html">ホーム</a>
+      <a href="../../index.html#basics" aria-current="page">4つの基礎</a>
+      <a href="../../glossary.html">用語集</a>
+      <a href="../../attacks.html">攻撃と対策</a>
+      <a href="../../quiz.html">クイズ</a>
+      <a href="../../characters.html">なかま</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../index.html">ホーム</a> › 4つの基礎 › セキュリティ</p>
+  <h1>セキュリティのきほん</h1>
+
+  <article class="lesson">
+    <h2>なにを守るの?(CIA)</h2>
+    <div class="say">
+      <img src="../../assets/characters/mamorun.svg" alt="まもるん">
+      <div class="bubble">ぼくが守るのは3つ。<b>見られない(機密性)・こわされない(完全性)・使える(可用性)</b>。これがCISSPの合言葉だよ!</div>
+    </div>
+    <div class="box cissp"><p class="label">🎓 CISSPでは</p><p>どんな問題でも、まず「<b>何が損なわれたか</b>」をCIAで考える。図解は <a href="../../glossary.html#cia">用語集:CIAトライアド</a> へ。</p></div>
+  </article>
+
+  <article class="lesson">
+    <h2>どうやって守るの?</h2>
+    <table class="simple">
+      <tr><th>考え方</th><th>たとえ</th><th>くわしく</th></tr>
+      <tr><td>多層防御</td><td>お城の堀・城壁・門</td><td><a href="../../glossary.html#defense-in-depth">図解へ</a></td></tr>
+      <tr><td>最小権限</td><td>必要なカギだけわたす</td><td><a href="../../glossary.html#least-privilege">図解へ</a></td></tr>
+      <tr><td>職務分掌</td><td>申請・承認・支払いを別の人に</td><td><a href="../../glossary.html#separation-of-duties">図解へ</a></td></tr>
+      <tr><td>ゼロトラスト</td><td>毎回「ほんとにあなた?」</td><td><a href="../../glossary.html#zero-trust">図解へ</a></td></tr>
+    </table>
+    <div class="say right">
+      <img src="../../assets/characters/kagi.svg" alt="カギくん">
+      <div class="bubble">ぼくは「だれ?」を確かめる係。<b>パスワード(知っている)・カード(持っている)・指紋(本人)</b>を組み合わせるともっと強いよ。→ <a href="../../glossary.html#mfa">多要素認証</a></div>
+    </div>
+  </article>
+
+  <article class="lesson">
+    <h2>リスクって なあに?</h2>
+    <p><b>脅威 × 脆弱性 × 資産</b>がそろうと、リスクが大きくなります。対応は「低減・回避・移転・受容」の4つ。</p>
+    <p>👉 <a href="../../glossary.html#risk">用語集:リスクとリスク対応(図解)</a></p>
+    <div class="box remember"><p class="label">⭐ おぼえよう</p><p>リスクはゼロにできない。<b>残ったリスク(残留リスク)をどこまで受け入れるか</b>を、経営層が決める。</p></div>
+  </article>
+
+  <article class="lesson">
+    <h2>悪者はどんな手を使う?</h2>
+    <div class="say">
+      <img src="../../assets/characters/warui-bug.svg" alt="ワルバグ">
+      <div class="bubble">人をだます、入力欄にしかける、大量にアクセスする…いろんな手があるよ!</div>
+    </div>
+    <p>👉 <a href="../../attacks.html">攻撃と対策のページ</a>で、手口と防ぎ方をセットで覚えよう。</p>
+  </article>
+
+  <details class="quiz"><summary>🧩 クイズ:「改ざんされた」はCIAのどれが壊れた?</summary><p>答え:<b>完全性</b>。</p></details>
+  <details class="quiz"><summary>🧩 クイズ:保険に入るのは、リスクへの4つの対応のどれ?</summary><p>答え:<b>移転</b>。</p></details>
+
+  <div class="pager"><a class="btn" href="computer.html">← コンピュータ</a><a class="btn" href="compliance.html">コンプライアンス →</a></div>
+</main>
+<footer class="site-footer"><div class="wrap">CISSPなかよしアカデミー(非公式の学習サイトです)</div></footer>
+</body>
+</html>

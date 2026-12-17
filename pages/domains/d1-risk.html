@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D1 セキュリティとリスク管理 | CISSPなかよしアカデミー</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/features.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img src="../../assets/characters/mamorun.svg" alt="">CISSPなかよしアカデミー</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="../../index.html">ホーム</a>
+      <a href="../../index.html#domains" aria-current="page">8つのドメイン</a>
+      <a href="../../glossary.html">用語集</a>
+      <a href="../../attacks.html">攻撃と対策</a>
+      <a href="../../quiz.html">クイズ</a>
+      <a href="../../characters.html">なかま</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../index.html">ホーム</a> › <a href="../../index.html#domains">8つのドメイン</a> › D1</p>
+  <h1>D1 セキュリティとリスク管理 <small>(試験の約16%)</small></h1>
+
+  <div class="say">
+    <img src="../../assets/characters/houri.svg" alt="ほうりちゃん">
+    <div class="bubble">最初のドメインは「考え方」の土台よ。<b>CISSPは「経営者の目線」</b>で考える試験。技術より先に、<b>人の安全 → 事業 → 費用対効果</b>を考えてね。</div>
+  </div>
+
+  <article class="lesson">
+    <h2>1. ガバナンスと「注意義務」</h2>
+    <p>セキュリティは<b>経営層の責任</b>。トップが方針を決め(ガバナンス)、現場が実行する(マネジメント)。方針は会社の目標と合わせます。</p>
+    <div data-gloss="policy-hierarchy"></div>
+    <table class="simple">
+      <tr><th>言葉</th><th>意味</th><th>たとえ</th></tr>
+      <tr><td>Due Diligence<br>(デューデリジェンス)</td><td>事前に<b>調べて確認</b>する</td><td>中古車を買う前に点検する</td></tr>
+      <tr><td>Due Care<br>(デューケア)</td><td>当然払うべき注意を<b>実行</b>する</td><td>車検・シートベルトを守る</td></tr>
+    </table>
+    <div class="box remember"><p class="label">⭐ おぼえよう</p><p>Diligence=調べる(計画・調査)、Care=行う(実行・運用)。<b>注意を怠ると「過失(negligence)」</b>になり、責任を問われる。</p></div>
+  </article>
+
+  <article class="lesson">
+    <h2>2. 職業倫理(ISC)² 倫理規約</h2>
+    <p>倫理の問題は<b>優先順位</b>が出題されます。上のものほど優先!</p>
+    <table class="simple">
+      <tr><th>順位</th><th>規範</th></tr>
+      <tr><td>1</td><td><b>社会</b>・公共の利益・信頼とインフラを守る</td></tr>
+      <tr><td>2</td><td>誠実・公正・責任を持って、<b>法律を守って</b>行動する</td></tr>
+      <tr><td>3</td><td>依頼主(雇用主・顧客)に、<b>熱心で有能なサービス</b>を提供する</td></tr>
+      <tr><td>4</td><td><b>専門職</b>の発展と保護に努める</td></tr>
+    </table>
+    <div class="box cissp"><p class="label">🎓 CISSPでは</p><p>「上司の命令」と「法律・社会の安全」が対立したら<b>社会・法律が先</b>。会社より、まず人命と法令。</p></div>
+  </article>
+
+  <article class="lesson">
+    <h2>3. リスク分析 — 数字で考える</h2>
+    <div class="say right">
+      <img src="../../assets/characters/mamorun.svg" alt="まもるん">
+      <div class="bubble">まず<b>資産の価値</b>を知って、<b>脅威と脆弱性</b>を探して、<b>どれくらい起きて、どれくらい痛いか</b>を測るよ。</div>
+    </div>
+    <div data-gloss="risk"></div>
+    <table class="simple">
+      <tr><th>用語</th><th>意味</th><th>例</th></tr>
+      <tr><td>AV</td><td>資産価値</td><td>1,000万円</td></tr>
+      <tr><td>EF</td><td>被害の割合</td><td>30%</td></tr>
+      <tr><td>SLE</td><td>1回の損失 = AV × EF</td><td>300万円</td></tr>
+      <tr><td>ARO</td><td>年間発生率</td><td>0.5(2年に1回)</td></tr>
+      <tr><td>ALE</td><td>年間予想損失 = SLE × ARO</td><td>150万円</td></tr>
+    </table>
+    <p><b>対策の価値</b> = 対策前のALE − 対策後のALE − 年間の対策費用。例:対策でAROが0.1になれば ALEは30万円。(150 − 30)− 年間コスト100万円 = <b>+20万円</b> → 導入する価値あり。</p>
+    <ul>
+      <li><b>定量</b>:お金で計算(上のやり方)/ <b>定性</b>:高・中・低で評価(デルファイ法など)</li>
+      <li>対応は<b>低減・回避・移転・受容</b>。残ったのが<b>残留リスク</b></li>
+      <li>対策費用が資産の価値より高いなら、おかしい!</li>
+    </ul>
+  </article>
+
+  <article class="lesson">
+    <h2>4. 脅威モデリング(STRIDE)</h2>
+    <div data-gloss="stride"></div>
+    <div class="box remember"><p class="label">⭐ おぼえよう</p><p>脅威モデリングは<b>設計の早い段階</b>でやる。後から直すより、ずっと安い。</p></div>
+  </article>
+
+  <article class="lesson">
+    <h2>5. 法律・知的財産・プライバシー</h2>
+    <p>国ごとに法律が違うので、<b>どの国のデータか(管轄・データ主権)</b>を確認します。くわしくは基礎の<a href="../basics/compliance.html">コンプライアンス</a>を読もう。</p>
+    <table class="simple">
+      <tr><th>種類</th><th>守るもの</th></tr>
+      <tr><td>特許</td><td>発明(出願・公開と引き換えに一定期間の独占)</td></tr>
+      <tr><td>著作権</td><td>表現(作品)。登録なしで発生</td></tr>
+      <tr><td>商標</td><td>名前・ロゴ(ブランド)</td></tr>
+      <tr><td>営業秘密</td><td>秘密であり続ける限り(NDA等で守る)</td></tr>
+    </table>
+    <p><b>個人情報保護</b>:GDPR(EU)、日本の個人情報保護法など。<b>データ主体の権利</b>(開示・訂正・削除)、<b>漏えい時の通知義務</b>、国外移転の制限に注意。</p>
+    <div class="box cissp"><p class="label">🎓 CISSPでは</p><p>「法律違反の疑い」を見つけたら、まず<b>法務部門に連絡</b>。勝手に調査・公開しない。</p></div>
+  </article>
+
+  <article class="lesson">
+    <h2>6. 事業継続(BCP / BIA)</h2>
+    <div data-gloss="bcp"></div>
+    <ul>
+      <li><b>BIA</b>:止まったら何がどれだけ困るかを調べる(最初にやる)。<b>RTO</b>(いつまでに復旧)・<b>RPO</b>(どこまでのデータ損失を許す)・<b>MTD</b>(最大許容停止時間)を決める</li>
+      <li>順番:計画の開始 → BIA → 復旧戦略 → 計画の作成 → テスト・訓練 → 保守</li>
+      <li><b>人命の安全が最優先</b></li>
+    </ul>
+  </article>
+
+  <article class="lesson">
+    <h2>7. 人とサプライヤのセキュリティ</h2>
+    <table class="simple">
+      <tr><th>場面</th><th>やること</th></tr>
+      <tr><td>採用前</td><td>身元調査(法の範囲で)、職務記述書、NDA</td></tr>
+      <tr><td>在職中</td><td>教育・訓練、職務分掌、強制休暇、ローテーション</td></tr>
+      <tr><td>異動</td><td>権限の見直し(<b>特権の蓄積</b>を防ぐ)</td></tr>
+      <tr><td>退職</td><td>アカウント即停止、貸与物返却、<b>出口面談</b>、守秘義務の再確認</td></tr>
+      <tr><td>委託先</td><td>契約・SLA・<b>監査権</b>、セキュリティ評価、必要最小限の権限</td></tr>
+    </table>
+    <p>委託先への攻撃は<a href="../../attacks.html#supply-chain">サプライチェーン攻撃</a>になります。</p>
+    <div data-attack="supply-chain"></div>
+  </article>
+
+  <details class="quiz"><summary>🧩 クイズ:「実行・運用して注意を払う」のはDue CareとDue Diligenceのどっち?</summary><p>答え:<b>Due Care</b>(Diligenceは事前の調査)。</p></details>
+  <details class="quiz"><summary>🧩 クイズ:SLEが300万円、AROが0.5。ALEは?</summary><p>答え:<b>150万円</b>(SLE × ARO)。</p></details>
+  <details class="quiz"><summary>🧩 クイズ:倫理規約で最優先は?</summary><p>答え:<b>社会・公共の利益を守ること</b>。</p></details>
+
+  <div class="pager"><a class="btn" href="../basics/compliance.html">← 基礎:コンプライアンス</a><a class="btn" href="d2-asset.html">D2 資産のセキュリティ →</a></div>
+</main>
+<footer class="site-footer"><div class="wrap">CISSPなかよしアカデミー(非公式の学習サイトです)</div></footer>
+<script src="../../js/diagram.js"></script>
+<script src="../../js/glossary-data.js"></script>
+<script src="../../js/attacks-data.js"></script>
+<script src="../../js/lesson.js"></script>
+</body>
+</html>

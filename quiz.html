@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>クイズ | CISSPなかよしアカデミー</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/features.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/characters/mamorun.svg" alt="">CISSPなかよしアカデミー</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="index.html">ホーム</a>
+      <a href="index.html#basics">4つの基礎</a>
+      <a href="glossary.html">用語集</a>
+      <a href="attacks.html">攻撃と対策</a>
+      <a href="quiz.html" aria-current="page">クイズ</a>
+      <a href="characters.html">なかま</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="page-title">🧩 クイズ</h1>
+  <p class="page-lead">1問ずつ答えて、すぐ解説。まちがえた問題は最後にまとめて復習できるよ。 <span id="best"></span></p>
+
+  <div class="qbox" id="setup-box">
+    <div class="setup">
+      <label>カテゴリ<select id="cat"></select></label>
+      <label>問題数<select id="num"><option value="5">5問</option><option value="10" selected>10問</option><option value="20">20問</option><option value="all">ぜんぶ</option></select></label>
+      <button type="button" class="btn" id="start">スタート!</button>
+    </div>
+  </div>
+  <div class="qbox hidden" id="quiz"></div>
+  <div class="qbox hidden" id="result"></div>
+</main>
+
+<footer class="site-footer"><div class="wrap">CISSPなかよしアカデミー(非公式の学習サイトです。問題はオリジナルで、実際の試験問題ではありません)</div></footer>
+<script src="js/quiz-data.js"></script>
+<script src="js/quiz.js"></script>
+</body>
+</html>

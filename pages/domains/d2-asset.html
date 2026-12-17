@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D2 資産のセキュリティ | CISSPなかよしアカデミー</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/features.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img src="../../assets/characters/mamorun.svg" alt="">CISSPなかよしアカデミー</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="../../index.html">ホーム</a>
+      <a href="../../index.html#domains" aria-current="page">8つのドメイン</a>
+      <a href="../../glossary.html">用語集</a>
+      <a href="../../attacks.html">攻撃と対策</a>
+      <a href="../../quiz.html">クイズ</a>
+      <a href="../../characters.html">なかま</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../index.html">ホーム</a> › <a href="../../index.html#domains">8つのドメイン</a> › D2</p>
+  <h1>D2 資産のセキュリティ <small>(試験の約10%)</small></h1>
+
+  <div class="say">
+    <img src="../../assets/characters/mamorun.svg" alt="まもるん">
+    <div class="bubble">守るには、まず<b>「何を持っているか」を知る</b>こと。資産(特に<b>情報</b>)を見つけて、分類して、最後はきちんと消すまでを学ぶよ。</div>
+  </div>
+
+  <article class="lesson">
+    <h2>1. 資産の識別と分類</h2>
+    <p>持ち物リスト(<b>資産台帳</b>)がなければ守れません。情報には<b>重要度のラベル</b>を付けます。</p>
+    <table class="simple">
+      <tr><th>民間の例</th><th>政府・軍の例</th></tr>
+      <tr><td>公開 / 社内限定 / 機密</td><td>非機密 / 秘 / 極秘 / 機密</td></tr>
+    </table>
+    <ul>
+      <li><b>分類</b>は価値・機密性・法的要件で決める。<b>ラベル</b>はそれを目に見える形にする</li>
+      <li>分類は<b>データオーナー</b>(責任者)が決める。セキュリティ部門ではない</li>
+      <li>分類が決まると、<b>取扱い手順</b>(保管・送信・破棄)が決まる</li>
+    </ul>
+  </article>
+
+  <article class="lesson">
+    <h2>2. だれが何をする?(役割)</h2>
+    <table class="simple">
+      <tr><th>役割</th><th>やること</th></tr>
+      <tr><td>データオーナー</td><td>分類を決め、アクセスを承認する(<b>責任者</b>)</td></tr>
+      <tr><td>データカストディアン</td><td>決められたとおりに保管・バックアップ・保護する</td></tr>
+      <tr><td>システムオーナー</td><td>システム全体の責任</td></tr>
+      <tr><td>利用者</td><td>ルールを守って使う</td></tr>
+      <tr><td>データ管理者(controller)</td><td>目的と手段を決める(GDPR)</td></tr>
+      <tr><td>データ処理者(processor)</td><td>管理者の指示で処理する(GDPR)</td></tr>
+    </table>
+  </article>
+
+  <article class="lesson">
+    <h2>3. データのライフサイクルと3つの状態</h2>
+    <div data-gloss="data-lifecycle"></div>
+    <div class="say right">
+      <img src="../../assets/characters/kagi.svg" alt="カギくん">
+      <div class="bubble"><b>保存時・転送中・使用中</b>のどの状態でも守る必要があるよ。保存時はディスク暗号化、転送中は<a href="../../glossary.html#vpn">VPN</a>やTLS!</div>
+    </div>
+  </article>
+
+  <article class="lesson">
+    <h2>4. データ保護の技術</h2>
+    <table class="simple">
+      <tr><th>技術</th><th>ひとこと</th></tr>
+      <tr><td>DLP</td><td>機密データが外に出るのを検知・ブロック</td></tr>
+      <tr><td>マスキング</td><td>一部を伏せ字に(テスト環境向け)</td></tr>
+      <tr><td>トークン化</td><td>本物を無意味な代用値に置換(カード番号など)</td></tr>
+      <tr><td>仮名化</td><td>本人を直接特定できなくする(対応表があれば元に戻せる)</td></tr>
+      <tr><td>匿名化</td><td>元に戻せないよう個人を特定不可に</td></tr>
+      <tr><td>暗号化</td><td>鍵がなければ読めない。<a href="../../glossary.html#symmetric">共通鍵</a>など</td></tr>
+    </table>
+    <p><b>スコーピングとテーラリング</b>:標準(ベースライン)から、自社に必要な項目を選び(スコーピング)、調整する(テーラリング)。</p>
+  </article>
+
+  <article class="lesson">
+    <h2>5. 保持と破棄 — 消し方のレベル</h2>
+    <div class="say">
+      <img src="../../assets/characters/warui-bug.svg" alt="ワルバグ">
+      <div class="bubble">ゴミ箱に捨てたデータ、ぼくなら拾えるよ…ヒヒ。<b>「消したつもり」</b>がいちばん危ないんだ!</div>
+    </div>
+    <table class="simple">
+      <tr><th>レベル</th><th>方法</th><th>復元</th></tr>
+      <tr><td>Clear</td><td>上書き(通常のOS操作では見えない)</td><td>特殊な手段で可能性あり</td></tr>
+      <tr><td>Purge</td><td>消磁(磁気媒体)、暗号消去、メーカーのセキュア消去</td><td>実質不可能</td></tr>
+      <tr><td>Destroy</td><td>粉砕・焼却・溶解</td><td>不可能</td></tr>
+    </table>
+    <ul>
+      <li><b>データ残留</b>:削除してもデータが残る性質。<b>SSDは消磁が効かない</b>(暗号消去か破壊)</li>
+      <li>保持期間は<b>法令・契約・事業</b>で決める。長すぎても短すぎてもNG(<b>不要なデータは持たない</b>)</li>
+      <li>メディアは<b>追跡(受け渡し記録)</b>と<b>安全な保管</b>が必要</li>
+    </ul>
+    <div class="box cissp"><p class="label">🎓 CISSPでは</p><p>機密性が非常に高いなら<b>物理破壊</b>が最も確実。クラウドは暗号化+<b>鍵の破棄</b>(暗号消去)。</p></div>
+  </article>
+
+  <details class="quiz"><summary>🧩 クイズ:データの分類を決める責任者は?</summary><p>答え:<b>データオーナー</b>。</p></details>
+  <details class="quiz"><summary>🧩 クイズ:SSDを確実に処分するには?</summary><p>答え:<b>物理破壊</b>(または暗号消去)。消磁は効きにくい。</p></details>
+  <details class="quiz"><summary>🧩 クイズ:転送中のデータを守る代表的な技術は?</summary><p>答え:<b>TLS・VPN(IPsec)</b>。</p></details>
+
+  <div class="pager"><a class="btn" href="d1-risk.html">← D1 リスク管理</a><a class="btn" href="d3-architecture.html">D3 アーキテクチャ →</a></div>
+</main>
+<footer class="site-footer"><div class="wrap">CISSPなかよしアカデミー(非公式の学習サイトです)</div></footer>
+<script src="../../js/diagram.js"></script>
+<script src="../../js/glossary-data.js"></script>
+<script src="../../js/attacks-data.js"></script>
+<script src="../../js/lesson.js"></script>
+</body>
+</html>

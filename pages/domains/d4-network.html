@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D4 通信とネットワークのセキュリティ | CISSPなかよしアカデミー</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/features.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img src="../../assets/characters/mamorun.svg" alt="">CISSPなかよしアカデミー</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="../../index.html">ホーム</a>
+      <a href="../../index.html#domains" aria-current="page">8つのドメイン</a>
+      <a href="../../glossary.html">用語集</a>
+      <a href="../../attacks.html">攻撃と対策</a>
+      <a href="../../quiz.html">クイズ</a>
+      <a href="../../characters.html">なかま</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../index.html">ホーム</a> › <a href="../../index.html#domains">8つのドメイン</a> › D4</p>
+  <h1>D4 通信とネットワークのセキュリティ <small>(試験の約13%)</small></h1>
+
+  <div class="say">
+    <img src="../../assets/characters/packet.svg" alt="パケットくん">
+    <div class="bubble">ぼくたちパケットが走る道を守るドメインだよ!<b>OSI参照モデル</b>と<b>どの層で何が起きるか</b>が大事。基礎編の<a href="../basics/network.html">ネットワーク</a>も見てね。</div>
+  </div>
+
+  <article class="lesson">
+    <h2>1. OSI参照モデルとプロトコル</h2>
+    <div data-gloss="osi"></div>
+    <table class="simple">
+      <tr><th>層</th><th>機器・技術・攻撃の例</th></tr>
+      <tr><td>7 アプリケーション</td><td>HTTP・DNS・SMTP / WAF / SQLi・XSS</td></tr>
+      <tr><td>4 トランスポート</td><td>TCP・UDP / ステートフルFW / SYNフラッド</td></tr>
+      <tr><td>3 ネットワーク</td><td>IP・ICMP・IPsec / ルータ / IPスプーフィング</td></tr>
+      <tr><td>2 データリンク</td><td>MAC・VLAN・802.1X / スイッチ / ARPスプーフィング</td></tr>
+      <tr><td>1 物理</td><td>ケーブル・ハブ / 盗聴・切断</td></tr>
+    </table>
+    <div data-gloss="tcp-handshake"></div>
+    <div class="box remember"><p class="label">⭐ おぼえよう</p><p>TCP=<b>確実</b>(3ウェイハンドシェイク)、UDP=<b>速い</b>(確認なし)。IPv6は<b>IPsecが標準で利用可能</b>(必須ではない)。</p></div>
+  </article>
+
+  <article class="lesson">
+    <h2>2. ポート番号と安全なプロトコル</h2>
+    <table class="simple">
+      <tr><th>危険(平文)</th><th>安全な代替</th></tr>
+      <tr><td>Telnet 23</td><td><b>SSH 22</b></td></tr>
+      <tr><td>FTP 21</td><td><b>SFTP 22 / FTPS 990</b></td></tr>
+      <tr><td>HTTP 80</td><td><b>HTTPS 443</b>(TLS)</td></tr>
+      <tr><td>SMTP 25 / POP3 110 / IMAP 143</td><td>TLS付き(587 / 995 / 993)</td></tr>
+      <tr><td>LDAP 389</td><td><b>LDAPS 636</b></td></tr>
+      <tr><td>SNMPv1/v2</td><td><b>SNMPv3</b></td></tr>
+    </table>
+    <p>他に覚える:DNS 53、DHCP 67/68、RDP 3389、Kerberos 88、NTP 123。</p>
+    <div data-gloss="dns"></div>
+  </article>
+
+  <article class="lesson">
+    <h2>3. ネットワークを守る機器と設計</h2>
+    <div data-gloss="firewall-dmz"></div>
+    <table class="simple">
+      <tr><th>機器・技術</th><th>役割</th></tr>
+      <tr><td>パケットフィルタ</td><td>IP・ポートで許可/拒否(ステートレス)</td></tr>
+      <tr><td>ステートフルFW</td><td>通信の状態(セッション)を覚えて判断</td></tr>
+      <tr><td>次世代FW(NGFW)</td><td>アプリ識別・IPS・ユーザー識別を統合</td></tr>
+      <tr><td>WAF</td><td>Webアプリ専用(SQLi・XSSを防ぐ)</td></tr>
+      <tr><td>IDS / IPS</td><td>侵入を<b>検知</b> / <b>検知して遮断</b>(インライン)</td></tr>
+      <tr><td>プロキシ</td><td>通信を代理。フィルタ・キャッシュ・匿名化</td></tr>
+      <tr><td>NAC</td><td>つなぐ端末を検査(802.1X)</td></tr>
+      <tr><td>VLAN・セグメンテーション</td><td>ネットワークを分けて被害を小さく</td></tr>
+      <tr><td>ハニーポット</td><td>おとり。攻撃者の手口を観察</td></tr>
+    </table>
+    <ul>
+      <li><b>DMZ</b>:外部公開サーバを内側から隔離。<b>ネットワーク分離</b>でラテラルムーブメントを防ぐ</li>
+      <li><b>マイクロセグメンテーション</b>・<b>SDN</b>・<b>ゼロトラストネットワーク</b>が現代の流れ</li>
+    </ul>
+  </article>
+
+  <article class="lesson">
+    <h2>4. 安全な通信路(VPN・TLS・IPsec)</h2>
+    <div data-gloss="vpn"></div>
+    <table class="simple">
+      <tr><th>技術</th><th>層</th><th>特徴</th></tr>
+      <tr><td>IPsec</td><td>3</td><td><b>AH</b>(完全性・認証)、<b>ESP</b>(暗号化+認証)。<b>トンネル / トランスポート</b>モード</td></tr>
+      <tr><td>TLS</td><td>4〜7</td><td>HTTPS・メール等。サーバ証明書で相手を確認</td></tr>
+      <tr><td>SSH</td><td>7</td><td>リモート操作・ポートフォワーディング</td></tr>
+    </table>
+  </article>
+
+  <article class="lesson">
+    <h2>5. 無線LAN</h2>
+    <div class="say right">
+      <img src="../../assets/characters/packet.svg" alt="パケットくん">
+      <div class="bubble">電波は外にも飛ぶよ!<b>WEPはもう使っちゃダメ</b>。いまは<b>WPA3</b>(なければWPA2/AES)だよ。</div>
+    </div>
+    <p>くわしくは <a href="../../glossary.html#wireless-security">用語集:無線LANのセキュリティ</a>。企業は<b>802.1X(個人ごと認証)</b>が基本。</p>
+  </article>
+
+  <article class="lesson">
+    <h2>6. ネットワークへの攻撃</h2>
+    <div data-attack="mitm"></div>
+    <div data-attack="ddos"></div>
+    <table class="simple">
+      <tr><th>攻撃</th><th>おもな対策</th></tr>
+      <tr><td>ARPスプーフィング</td><td>動的ARP検査、ポートセキュリティ</td></tr>
+      <tr><td>DNSキャッシュポイズニング</td><td>DNSSEC</td></tr>
+      <tr><td>スニッフィング</td><td>暗号化(TLS・IPsec)、スイッチ化</td></tr>
+      <tr><td>SYNフラッド</td><td>SYNクッキー、レート制限</td></tr>
+      <tr><td>VLANホッピング</td><td>未使用ポート無効化、トランクの設定</td></tr>
+    </table>
+    <p>もっと見る → <a href="../../attacks.html">攻撃と対策</a></p>
+  </article>
+
+  <details class="quiz"><summary>🧩 クイズ:平文のリモート操作Telnetの代わりに使うのは?</summary><p>答え:<b>SSH</b>(22番)。</p></details>
+  <details class="quiz"><summary>🧩 クイズ:検知だけでなく、通信を遮断までするのは?</summary><p>答え:<b>IPS</b>。</p></details>
+  <details class="quiz"><summary>🧩 クイズ:ARPスプーフィングが起きるのはOSIの第何層?</summary><p>答え:<b>第2層(データリンク)</b>。</p></details>
+
+  <div class="pager"><a class="btn" href="d3-architecture.html">← D3 アーキテクチャ</a><a class="btn" href="d5-iam.html">D5 IAM →</a></div>
+</main>
+<footer class="site-footer"><div class="wrap">CISSPなかよしアカデミー(非公式の学習サイトです)</div></footer>
+<script src="../../js/diagram.js"></script>
+<script src="../../js/glossary-data.js"></script>
+<script src="../../js/attacks-data.js"></script>
+<script src="../../js/lesson.js"></script>
+</body>
+</html>

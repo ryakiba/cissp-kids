@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D7 セキュリティ運用 | CISSPなかよしアカデミー</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/features.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img src="../../assets/characters/mamorun.svg" alt="">CISSPなかよしアカデミー</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="../../index.html">ホーム</a>
+      <a href="../../index.html#domains" aria-current="page">8つのドメイン</a>
+      <a href="../../glossary.html">用語集</a>
+      <a href="../../attacks.html">攻撃と対策</a>
+      <a href="../../quiz.html">クイズ</a>
+      <a href="../../characters.html">なかま</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../index.html">ホーム</a> › <a href="../../index.html#domains">8つのドメイン</a> › D7</p>
+  <h1>D7 セキュリティ運用 <small>(試験の約13%)</small></h1>
+
+  <div class="say">
+    <img src="../../assets/characters/mamorun.svg" alt="まもるん">
+    <div class="bubble">毎日の「見張り・直す・備える」がこのドメイン。<b>何かが起きたとき、落ち着いて順番どおりに動く</b>ことが大切だよ!</div>
+  </div>
+
+  <article class="lesson">
+    <h2>1. 日々の運用の基本原則</h2>
+    <table class="simple">
+      <tr><th>原則</th><th>ひとこと</th></tr>
+      <tr><td>Need-to-know / 最小権限</td><td>必要な情報・権限だけ</td></tr>
+      <tr><td>職務分掌</td><td>1人で最初から最後までできないように</td></tr>
+      <tr><td>ジョブローテーション・強制休暇</td><td>不正の発見・単独依存の防止</td></tr>
+      <tr><td>特権アカウントの管理</td><td>利用を記録・レビュー</td></tr>
+      <tr><td>サービスレベル(SLA)</td><td>可用性などを契約で明確に</td></tr>
+    </table>
+  </article>
+
+  <article class="lesson">
+    <h2>2. 見守る — ログと監視</h2>
+    <ul>
+      <li><b>ログ</b>:だれが・いつ・何をしたか。<b>改ざん防止</b>(別サーバへ転送、ハッシュ)と保管期間が大事</li>
+      <li><b>SIEM</b>:いろいろなログを集めて相関分析、アラート</li>
+      <li><b>IDS/IPS</b>:不審な通信の検知・遮断 / <b>EDR</b>:端末の挙動を監視 / <b>SOAR</b>:対応の自動化</li>
+      <li><b>UEBA</b>:ユーザーの普段との違いで不審を発見 / <b>脅威インテリジェンス</b>:最新の攻撃情報を活用</li>
+      <li><b>ハニーポット</b>:おとりで観察 / <b>サンドボックス</b>:怪しいファイルを隔離環境で実行</li>
+    </ul>
+    <div class="box remember"><p class="label">⭐ おぼえよう</p><p>ログは「見る人」がいて初めて役に立つ。<b>保管だけでは不十分</b>。</p></div>
+  </article>
+
+  <article class="lesson">
+    <h2>3. 変更・構成・パッチの管理</h2>
+    <div data-gloss="change-management"></div>
+    <ul>
+      <li><b>パッチ管理</b>:情報収集 → 評価(リスク) → <b>テスト</b> → 展開 → 検証。緊急でも記録する</li>
+      <li><b>脆弱性管理</b>:資産把握 → スキャン → 優先順位づけ(CVSSと影響) → 対処 → 再確認</li>
+    </ul>
+  </article>
+
+  <article class="lesson">
+    <h2>4. インシデント対応</h2>
+    <div data-gloss="incident-response"></div>
+    <div class="say right">
+      <img src="../../assets/characters/warui-bug.svg" alt="ワルバグ">
+      <div class="bubble">ぼくが入りこんだら、慌てて電源を切らないでね…<b>メモリの証拠が消えちゃう</b>から。ヒヒ。</div>
+    </div>
+    <ul>
+      <li>流れ(<b>準備 → 検知 → 対応(封じ込め) → 根絶 → 復旧 → 教訓</b>)。<b>検知と封じ込めが最優先</b>、<b>教訓</b>で再発防止</li>
+      <li>CSIRTを作り、<b>連絡体制・判断基準</b>を事前に決める。報道・法務対応も計画に</li>
+    </ul>
+  </article>
+
+  <article class="lesson">
+    <h2>5. 調査とフォレンジック</h2>
+    <div class="say">
+      <img src="../../assets/characters/houri.svg" alt="ほうりちゃん">
+      <div class="bubble">証拠は<b>「いつ・誰が・何をしたか」の連鎖(Chain of Custody)</b>が途切れたら、裁判では使えなくなるの。</div>
+    </div>
+    <p>くわしくは <a href="../../glossary.html#digital-forensics">用語集:デジタルフォレンジック</a>。</p>
+    <ul>
+      <li>元の証拠には触れない。<b>書込み防止装置</b>+<b>コピー</b>で調べる</li>
+      <li><b>揮発性の高い順</b>に集める(メモリ → ネットワーク → ディスク → ログ)</li>
+      <li>調査の種類:<b>運用調査・刑事・民事・規制・電子情報開示(eDiscovery)</b></li>
+    </ul>
+  </article>
+
+  <article class="lesson">
+    <h2>6. 災害復旧(DR)と事業継続</h2>
+    <div data-gloss="bcp"></div>
+    <table class="simple">
+      <tr><th>バックアップ</th><th>対象</th><th>復元</th></tr>
+      <tr><td>フル</td><td>全データ</td><td>1つで簡単(取得は長い)</td></tr>
+      <tr><td>差分</td><td>最後のフルからの変更</td><td>フル+最新の差分</td></tr>
+      <tr><td>増分</td><td>前回のバックアップからの変更</td><td>フル+すべての増分(復元は長い)</td></tr>
+    </table>
+    <table class="simple">
+      <tr><th>代替サイト</th><th>特徴</th><th>復旧</th></tr>
+      <tr><td>ホット</td><td>設備・データがほぼ同期</td><td>数分〜数時間(高コスト)</td></tr>
+      <tr><td>ウォーム</td><td>設備あり、データは要復元</td><td>数日</td></tr>
+      <tr><td>コールド</td><td>場所と電源のみ</td><td>数週間(低コスト)</td></tr>
+    </table>
+    <ul>
+      <li><b>3-2-1ルール</b>:3つのコピー、2種類の媒体、1つは別拠点(オフライン)。<a href="../../attacks.html#ransomware">ランサムウェア</a>対策にも</li>
+      <li>RAIDは可用性対策でバックアップの代わりにならない</li>
+    </ul>
+  </article>
+
+  <article class="lesson">
+    <h2>7. 物理・人の安全</h2>
+    <p>入退室管理・訪問者対応・<a href="../../glossary.html#physical-security">火災・電源</a>。<b>人命の安全が最優先</b>。出張や<b>誘拐・脅迫</b>の際の<b>脅迫コード</b>(人が脅されている合図)も覚えておこう。</p>
+  </article>
+
+  <details class="quiz"><summary>🧩 クイズ:復元は簡単だが、取得に時間がかかるバックアップは?</summary><p>答え:<b>フルバックアップ</b>。</p></details>
+  <details class="quiz"><summary>🧩 クイズ:証拠の収集は、どの順番?</summary><p>答え:<b>揮発性の高いものから</b>(メモリ → ディスク)。</p></details>
+  <details class="quiz"><summary>🧩 クイズ:本番への変更の前に必要なものは?</summary><p>答え:<b>承認とテスト</b>(変更管理)。</p></details>
+
+  <div class="pager"><a class="btn" href="d6-assessment.html">← D6 評価とテスト</a><a class="btn" href="d8-sdlc.html">D8 ソフトウェア開発 →</a></div>
+</main>
+<footer class="site-footer"><div class="wrap">CISSPなかよしアカデミー(非公式の学習サイトです)</div></footer>
+<script src="../../js/diagram.js"></script>
+<script src="../../js/glossary-data.js"></script>
+<script src="../../js/attacks-data.js"></script>
+<script src="../../js/lesson.js"></script>
+</body>
+</html>

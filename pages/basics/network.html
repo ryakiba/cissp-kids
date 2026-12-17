@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ネットワークのきほん | CISSPなかよしアカデミー</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/features.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img src="../../assets/characters/mamorun.svg" alt="">CISSPなかよしアカデミー</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="../../index.html">ホーム</a>
+      <a href="../../index.html#basics" aria-current="page">4つの基礎</a>
+      <a href="../../index.html#domains">8つのドメイン</a>
+      <a href="../../glossary.html">用語集</a>
+      <a href="../../attacks.html">攻撃と対策</a>
+      <a href="../../quiz.html">クイズ</a>
+      <a href="../../characters.html">なかま</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../index.html">ホーム</a> › 4つの基礎 › ネットワーク</p>
+  <h1>ネットワークのきほん</h1>
+
+  <article class="lesson">
+    <h2>ネットワークって なあに?</h2>
+    <div class="say">
+      <img src="../../assets/characters/packet.svg" alt="パケットくん">
+      <div class="bubble">ぼくはパケットくん!パソコンやスマホが「おしゃべり」するための道が<b>ネットワーク</b>。ぼくが手紙になってお届けするよ。</div>
+    </div>
+    <table class="simple">
+      <tr><th>ネットワークの言葉</th><th>たとえると…</th></tr>
+      <tr><td>IPアドレス</td><td>家の住所</td></tr>
+      <tr><td>ポート番号</td><td>家の中の部屋番号(Web=80/443 など)</td></tr>
+      <tr><td>パケット</td><td>小分けにした手紙</td></tr>
+      <tr><td>ルーター</td><td>道案内をする郵便局</td></tr>
+      <tr><td>ファイアウォール</td><td>門番(通っていい手紙だけ通す)</td></tr>
+    </table>
+    <div class="box remember"><p class="label">⭐ おぼえよう</p><p>データは小さく分けて(パケット)、住所(IPアドレス)を見ながら届けられる。</p></div>
+  </article>
+
+  <article class="lesson">
+    <h2>7そうの おとどけルール(OSI参照モデル)</h2>
+    <div class="say right">
+      <img src="../../assets/characters/mamorun.svg" alt="まもるん">
+      <div class="bubble">手紙を出すときは「書く→封筒に入れる→配達する」と段階があるよね。ネットワークも7段階。下から順に覚えよう!</div>
+    </div>
+    <table class="simple">
+      <tr><th>層</th><th>名前</th><th>送るデータの呼び名</th><th>ひとことで</th></tr>
+      <tr><td>7</td><td>アプリケーション</td><td>データ</td><td>人が使うアプリ(HTTP, DNS)</td></tr>
+      <tr><td>6</td><td>プレゼンテーション</td><td>データ</td><td>文字・暗号化の形を整える</td></tr>
+      <tr><td>5</td><td>セッション</td><td>データ</td><td>会話の開始と終了</td></tr>
+      <tr><td>4</td><td>トランスポート</td><td>セグメント</td><td>確実に届ける(TCP/UDP)</td></tr>
+      <tr><td>3</td><td>ネットワーク</td><td>パケット</td><td>住所で道を選ぶ(IP・ルーター)</td></tr>
+      <tr><td>2</td><td>データリンク</td><td>フレーム</td><td>となりの機器へ(MACアドレス)</td></tr>
+      <tr><td>1</td><td>物理</td><td>ビット</td><td>ケーブル・電波</td></tr>
+    </table>
+    <div class="box cissp"><p class="label">🎓 CISSPでは</p><p>「ルーターは第3層」「ファイアウォールは第3〜4層(次世代は第7層も)」のように、<b>機器や攻撃がどの層か</b>を問われます。</p></div>
+    <div class="box remember"><p class="label">⭐ ごろあわせ(上から)</p><p>「<b>A</b>ll <b>P</b>eople <b>S</b>eem <b>T</b>o <b>N</b>eed <b>D</b>ata <b>P</b>rocessing」= Application, Presentation, Session, Transport, Network, Data link, Physical</p></div>
+  </article>
+
+  <article class="lesson">
+    <h2>TCP と UDP のちがい</h2>
+    <div class="say">
+      <img src="../../assets/characters/packet.svg" alt="パケットくん">
+      <div class="bubble"><b>TCP</b>は「受け取ったよ」の返事をもらう書留。<b>UDP</b>は返事なしで速く投げる普通郵便だよ。</div>
+    </div>
+    <table class="simple">
+      <tr><th></th><th>TCP</th><th>UDP</th></tr>
+      <tr><td>確認</td><td>する(3ウェイハンドシェイク)</td><td>しない</td></tr>
+      <tr><td>速さ</td><td>ふつう</td><td>はやい</td></tr>
+      <tr><td>れい</td><td>Web, メール</td><td>動画通話, DNS</td></tr>
+    </table>
+    <div class="say right">
+      <img src="../../assets/characters/warui-bug.svg" alt="ワルバグ">
+      <div class="bubble">ひひひ…にせの住所で手紙を送っちゃうぞ!(=IPスプーフィング)</div>
+    </div>
+  </article>
+
+  <details class="quiz">
+    <summary>🧩 クイズ:ルーターがはたらくのは第何層?</summary>
+    <p>答え:<b>第3層(ネットワーク層)</b>。IPアドレスを見て道を選ぶからだよ。</p>
+  </details>
+  <details class="quiz">
+    <summary>🧩 クイズ:動画通話に向いているのは TCP?UDP?</summary>
+    <p>答え:<b>UDP</b>。少し欠けても、速さのほうが大事だから。</p>
+  </details>
+
+  <div class="pager"><a class="btn" href="../../index.html#basics">← 4つの基礎にもどる</a></div>
+</main>
+<footer class="site-footer"><div class="wrap">CISSPなかよしアカデミー(非公式の学習サイトです)</div></footer>
+</body>
+</html>

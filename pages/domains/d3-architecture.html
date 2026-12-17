@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D3 セキュリティアーキテクチャとエンジニアリング | CISSPなかよしアカデミー</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/features.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img src="../../assets/characters/mamorun.svg" alt="">CISSPなかよしアカデミー</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="../../index.html">ホーム</a>
+      <a href="../../index.html#domains" aria-current="page">8つのドメイン</a>
+      <a href="../../glossary.html">用語集</a>
+      <a href="../../attacks.html">攻撃と対策</a>
+      <a href="../../quiz.html">クイズ</a>
+      <a href="../../characters.html">なかま</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../index.html">ホーム</a> › <a href="../../index.html#domains">8つのドメイン</a> › D3</p>
+  <h1>D3 セキュリティアーキテクチャとエンジニアリング <small>(試験の約13%)</small></h1>
+
+  <div class="say">
+    <img src="../../assets/characters/chippy.svg" alt="チップちゃん">
+    <div class="bubble">安全な「家の設計図」を学ぶドメインよ。<b>はじめから安全に作る(Secure by Design)</b>のがコツ。暗号と物理セキュリティもここ!</div>
+  </div>
+
+  <article class="lesson">
+    <h2>1. 安全な設計の原則</h2>
+    <table class="simple">
+      <tr><th>原則</th><th>ひとこと</th></tr>
+      <tr><td>最小権限</td><td>必要最小限だけ許す</td></tr>
+      <tr><td>多層防御</td><td>1つ破られても次がある</td></tr>
+      <tr><td>フェイルセキュア</td><td>失敗したら<b>安全な状態</b>に倒れる(ただし<b>人命が絡む扉はフェイルセーフ</b>=開く)</td></tr>
+      <tr><td>デフォルト拒否</td><td>許可されたもの以外は拒否</td></tr>
+      <tr><td>オープン設計</td><td>設計は公開しても、<b>鍵だけ秘密</b>(ケルクホフスの原則)。隠すことで守る(<b>隠蔽によるセキュリティ</b>)はNG</td></tr>
+      <tr><td>シンプルさ(KISS)</td><td>複雑なほど穴が増える</td></tr>
+      <tr><td>完全な仲介</td><td>すべてのアクセスを毎回チェック</td></tr>
+      <tr><td>ゼロトラスト</td><td>場所で信頼せず、毎回検証</td></tr>
+    </table>
+    <div data-gloss="defense-in-depth"></div>
+    <div data-gloss="zero-trust"></div>
+  </article>
+
+  <article class="lesson">
+    <h2>2. セキュリティモデル</h2>
+    <div data-gloss="security-models"></div>
+    <div class="box remember"><p class="label">⭐ おぼえよう</p><p>機密性=Bell-LaPadula(<b>上を読まない・下に書かない</b>)。完全性=Biba(<b>下を読まない・上に書かない</b>)。</p></div>
+  </article>
+
+  <article class="lesson">
+    <h2>3. コンピュータの守りの仕組み</h2>
+    <div data-gloss="ring-model"></div>
+    <ul>
+      <li><b>リファレンスモニタ</b>:すべてのアクセスを仲介する概念。<b>セキュリティカーネル</b>がそれを実現。<b>TCB</b>(信頼できる計算基盤)=守りに必要な部品の集合</li>
+      <li><b>TPM</b>:鍵を安全に保管し、起動の改ざんを検知するチップ。<b>セキュアブート</b></li>
+      <li><b>メモリ保護</b>:プロセス同士を隔離。<b>ASLR</b>・<b>DEP</b>で<a href="../../attacks.html#bof">バッファオーバーフロー</a>を難しくする</li>
+      <li><b>評価基準</b>:<b>Common Criteria</b>(ISO/IEC 15408)。EAL1〜7(数字が大きいほど厳格な評価)</li>
+    </ul>
+    <div data-gloss="virtualization"></div>
+  </article>
+
+  <article class="lesson">
+    <h2>4. 弱点が出やすい場所</h2>
+    <table class="simple">
+      <tr><th>分野</th><th>注意点</th></tr>
+      <tr><td>Webシステム</td><td><a href="../../attacks.html#sqli">SQLi</a>・<a href="../../attacks.html#xss">XSS</a>・<a href="../../attacks.html#csrf">CSRF</a></td></tr>
+      <tr><td>IoT・組込み</td><td>初期パスワード、更新できない、監視が弱い</td></tr>
+      <tr><td>ICS / SCADA</td><td>可用性・安全が最優先。ネットワークを<b>分離</b>(エアギャップ)、古いOS</td></tr>
+      <tr><td>モバイル</td><td>MDM、紛失対策、アプリの権限</td></tr>
+      <tr><td>サイドチャネル</td><td>処理時間・消費電力・電磁波から秘密を推測</td></tr>
+      <tr><td>データベース</td><td>集約攻撃・<b>推論攻撃</b>(個々は公開でも、組み合わせで秘密が分かる)</td></tr>
+    </table>
+  </article>
+
+  <article class="lesson">
+    <h2>5. クラウドの責任共有</h2>
+    <div data-gloss="shared-responsibility"></div>
+    <div class="box cissp"><p class="label">🎓 CISSPでは</p><p>どのクラウドでも<b>データの責任は利用者</b>。サービスを選ぶ時は、事業者の<a href="../../glossary.html#soc-reports">SOC報告書</a>を確認。</p></div>
+  </article>
+
+  <article class="lesson">
+    <h2>6. 暗号の基本と鍵管理</h2>
+    <div class="say right">
+      <img src="../../assets/characters/kagi.svg" alt="カギくん">
+      <div class="bubble">暗号は<b>3つの道具</b>。同じ鍵で速く(共通鍵)、鍵ペアで安全に配る(公開鍵)、指紋で改ざんを見つける(ハッシュ)!</div>
+    </div>
+    <div data-gloss="symmetric"></div>
+    <div data-gloss="asymmetric"></div>
+    <div data-gloss="hash"></div>
+    <div data-gloss="digital-signature"></div>
+    <div data-gloss="pki"></div>
+    <table class="simple">
+      <tr><th>目的</th><th>手段</th></tr>
+      <tr><td>機密性</td><td>暗号化(共通鍵・公開鍵)</td></tr>
+      <tr><td>完全性</td><td>ハッシュ、HMAC</td></tr>
+      <tr><td>認証・否認防止</td><td>デジタル署名(<b>秘密鍵で署名</b>、公開鍵で検証)</td></tr>
+      <tr><td>鍵の配送</td><td>公開鍵暗号、Diffie-Hellman</td></tr>
+    </table>
+    <ul>
+      <li><b>鍵のライフサイクル</b>:生成 → 配布 → 保管 → 使用 → ローテーション → 失効 → 破棄。<b>HSM</b>で守る</li>
+      <li><b>暗号攻撃</b>:総当たり、辞書、既知平文、選択暗号文、<b>誕生日攻撃</b>(ハッシュ衝突)、<b>中間者</b>。強度は<b>鍵が長く、アルゴリズムが新しい</b>ほど安全</li>
+      <li>送受信に使うのは<b>相手の公開鍵で暗号化 → 相手の秘密鍵で復号</b>。署名は逆</li>
+    </ul>
+  </article>
+
+  <article class="lesson">
+    <h2>7. 物理セキュリティ</h2>
+    <p>ITの守りの<b>最後の砦</b>。<a href="../../glossary.html#physical-security">用語集:物理セキュリティ</a>も見てね。</p>
+    <table class="simple">
+      <tr><th>テーマ</th><th>要点</th></tr>
+      <tr><td>多層の区画</td><td>敷地 → 建物 → 部屋 → ラック。重要なものは<b>中心</b>へ</td></tr>
+      <tr><td>入退室</td><td>ICカード・生体・<b>マントラップ</b>・警備員・カメラ</td></tr>
+      <tr><td>火災</td><td>感知器 → 消火。<b>水は電気火災に使わない</b>。人が避難できる設計</td></tr>
+      <tr><td>電源</td><td>UPS(瞬断対策)+発電機(長時間)</td></tr>
+      <tr><td>環境</td><td>温度・湿度・水漏れ・静電気の管理</td></tr>
+    </table>
+  </article>
+
+  <details class="quiz"><summary>🧩 クイズ:Kerckhoffsの原則では、何を秘密にする?</summary><p>答え:<b>鍵だけ</b>(アルゴリズムは公開しても安全であるべき)。</p></details>
+  <details class="quiz"><summary>🧩 クイズ:機密性を守るモデルは?</summary><p>答え:<b>Bell-LaPadula</b>。</p></details>
+  <details class="quiz"><summary>🧩 クイズ:デジタル署名を作るのはどの鍵?</summary><p>答え:送信者の<b>秘密鍵</b>。</p></details>
+
+  <div class="pager"><a class="btn" href="d2-asset.html">← D2 資産</a><a class="btn" href="d4-network.html">D4 ネットワーク →</a></div>
+</main>
+<footer class="site-footer"><div class="wrap">CISSPなかよしアカデミー(非公式の学習サイトです)</div></footer>
+<script src="../../js/diagram.js"></script>
+<script src="../../js/glossary-data.js"></script>
+<script src="../../js/attacks-data.js"></script>
+<script src="../../js/lesson.js"></script>
+</body>
+</html>

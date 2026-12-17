@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D5 IDとアクセス管理 | CISSPなかよしアカデミー</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/features.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img src="../../assets/characters/mamorun.svg" alt="">CISSPなかよしアカデミー</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="../../index.html">ホーム</a>
+      <a href="../../index.html#domains" aria-current="page">8つのドメイン</a>
+      <a href="../../glossary.html">用語集</a>
+      <a href="../../attacks.html">攻撃と対策</a>
+      <a href="../../quiz.html">クイズ</a>
+      <a href="../../characters.html">なかま</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../index.html">ホーム</a> › <a href="../../index.html#domains">8つのドメイン</a> › D5</p>
+  <h1>D5 IDとアクセス管理(IAM) <small>(試験の約13%)</small></h1>
+
+  <div class="say">
+    <img src="../../assets/characters/kagi.svg" alt="カギくん">
+    <div class="bubble">「<b>だれ</b>が」「<b>何に</b>」入っていいかを決めるのがぼくの仕事!IDの発行から、いなくなったらカギを回収するまでを学ぼう。</div>
+  </div>
+
+  <article class="lesson">
+    <h2>1. 識別・認証・認可・アカウンタビリティ</h2>
+    <div data-gloss="aaa"></div>
+    <table class="simple">
+      <tr><th>段階</th><th>意味</th><th>たとえ</th></tr>
+      <tr><td>識別</td><td>名乗る</td><td>「山田です」</td></tr>
+      <tr><td>認証</td><td>本人と確かめる</td><td>身分証を見せる</td></tr>
+      <tr><td>認可</td><td>何をしていいか決める</td><td>入っていい部屋が決まる</td></tr>
+      <tr><td>アカウンタビリティ</td><td>だれが何をしたか<b>追跡</b>できる</td><td>入室記録・ログ</td></tr>
+    </table>
+  </article>
+
+  <article class="lesson">
+    <h2>2. 認証の3要素と多要素認証</h2>
+    <div data-gloss="mfa"></div>
+    <ul>
+      <li><b>知っている</b>(パスワード)/ <b>持っている</b>(トークン・ICカード)/ <b>本人</b>(指紋・顔)</li>
+      <li>MFAは<b>異なる種類を2つ以上</b>。パスワード+秘密の質問は<b>同じ種類</b>(多要素ではない)</li>
+      <li><b>バイオメトリクスの誤り</b>:<b>FRR</b>(本人を拒否)・<b>FAR</b>(他人を許可)。交わる点が<b>CER / EER</b>(小さいほど高精度)。セキュリティ重視なら<b>FARを下げる</b></li>
+      <li><b>パスワード</b>(NIST SP 800-63B):<b>長さを重視</b>、定期変更の強制はしない(漏えい時に変更)、漏れたパスワードの利用を禁止、複雑さの強制はしない</li>
+      <li>ソルト+ストレッチングで保存(<a href="../../glossary.html#hash">ハッシュ</a>)</li>
+    </ul>
+  </article>
+
+  <article class="lesson">
+    <h2>3. SSOとフェデレーション、Kerberos</h2>
+    <div data-gloss="sso"></div>
+    <div data-gloss="kerberos"></div>
+    <table class="simple">
+      <tr><th>技術</th><th>用途</th></tr>
+      <tr><td>SAML</td><td>企業向けWebのSSO(XML)</td></tr>
+      <tr><td>OAuth 2.0</td><td><b>認可</b>(アクセス権の委任)</td></tr>
+      <tr><td>OpenID Connect</td><td>OAuthの上で<b>認証</b>(IDトークン)</td></tr>
+      <tr><td>Kerberos</td><td>社内ネットワーク(AD)のSSO</td></tr>
+      <tr><td>RADIUS / TACACS+</td><td>ネットワーク機器・VPNの認証(TACACS+はコマンド単位の認可に強い)</td></tr>
+      <tr><td>LDAP / AD</td><td>ディレクトリ(ユーザー情報の台帳)</td></tr>
+    </table>
+    <p><b>フェデレーション</b>=IdP(認証する側)とSP(サービス側)が信頼関係を結び、他の組織のIDで利用できる仕組み。</p>
+  </article>
+
+  <article class="lesson">
+    <h2>4. アクセス制御モデル</h2>
+    <div data-gloss="access-control-models"></div>
+    <table class="simple">
+      <tr><th>モデル</th><th>決める人</th><th>特徴</th></tr>
+      <tr><td>DAC</td><td>所有者</td><td>柔軟。ACLで共有</td></tr>
+      <tr><td>MAC</td><td>システム(ラベル)</td><td>厳格。機密度ラベルとクリアランス</td></tr>
+      <tr><td>RBAC</td><td>役割</td><td>職務ごとに権限</td></tr>
+      <tr><td>ABAC</td><td>属性(部署・時間・場所)</td><td>細かく動的</td></tr>
+      <tr><td>ルールベース</td><td>ルール</td><td>FWなど</td></tr>
+    </table>
+    <p>原則は<b>Need-to-know</b>(知る必要のあることだけ)・<a href="../../glossary.html#least-privilege">最小権限</a>・<a href="../../glossary.html#separation-of-duties">職務分掌</a>。</p>
+  </article>
+
+  <article class="lesson">
+    <h2>5. アカウントのライフサイクル</h2>
+    <div class="say right">
+      <img src="../../assets/characters/kagi.svg" alt="カギくん">
+      <div class="bubble"><b>入る人・動く人・去る人(JML)</b>。去った人のカギが残っていると、いちばん危ないよ!</div>
+    </div>
+    <table class="simple">
+      <tr><th>段階</th><th>やること</th></tr>
+      <tr><td>プロビジョニング</td><td>申請・承認のうえで作成。最小権限で開始</td></tr>
+      <tr><td>変更(異動)</td><td>権限を見直し、不要な権限を<b>外す</b></td></tr>
+      <tr><td>定期レビュー(棚卸し)</td><td>権限が適切か、休眠アカウントがないか</td></tr>
+      <tr><td>デプロビジョニング</td><td>退職時に<b>即時</b>無効化</td></tr>
+    </table>
+    <ul>
+      <li><b>特権アクセス管理(PAM)</b>:管理者権限は<b>必要な時だけ・記録つき</b>(Just-in-Time)。共有アカウントは避ける</li>
+      <li><b>IDaaS</b>:クラウドでID管理を提供</li>
+    </ul>
+  </article>
+
+  <article class="lesson">
+    <h2>6. アクセス制御への攻撃</h2>
+    <table class="simple">
+      <tr><th>攻撃</th><th>内容</th><th>対策</th></tr>
+      <tr><td>ブルートフォース</td><td>総当たり</td><td>ロックアウト、MFA、遅延</td></tr>
+      <tr><td>辞書攻撃</td><td>よくある単語を試す</td><td>強い・長いパスワード</td></tr>
+      <tr><td>パスワードスプレー</td><td>少数のPWを多数のIDで試す</td><td>MFA、異常ログイン検知</td></tr>
+      <tr><td>クレデンシャルスタッフィング</td><td>漏れたID/PWを他サービスで試す</td><td>使い回し禁止、MFA</td></tr>
+      <tr><td>レインボーテーブル</td><td>ハッシュの事前計算表</td><td><b>ソルト</b></td></tr>
+      <tr><td>Pass-the-Hash / Ticket</td><td>ハッシュ・チケットを盗用</td><td>認証情報の保護、特権の分離</td></tr>
+      <tr><td>フィッシング</td><td>だまして入力させる</td><td>教育、FIDO2</td></tr>
+    </table>
+    <div data-attack="phishing"></div>
+  </article>
+
+  <details class="quiz"><summary>🧩 クイズ:パスワードと秘密の質問は多要素認証?</summary><p>答え:<b>いいえ</b>(どちらも「知っている」要素)。</p></details>
+  <details class="quiz"><summary>🧩 クイズ:認可(アクセス権の委任)のためのプロトコルは?</summary><p>答え:<b>OAuth 2.0</b>。</p></details>
+  <details class="quiz"><summary>🧩 クイズ:退職者のアカウントは、いつ無効化する?</summary><p>答え:<b>退職と同時(即時)</b>。</p></details>
+
+  <div class="pager"><a class="btn" href="d4-network.html">← D4 ネットワーク</a><a class="btn" href="d6-assessment.html">D6 評価とテスト →</a></div>
+</main>
+<footer class="site-footer"><div class="wrap">CISSPなかよしアカデミー(非公式の学習サイトです)</div></footer>
+<script src="../../js/diagram.js"></script>
+<script src="../../js/glossary-data.js"></script>
+<script src="../../js/attacks-data.js"></script>
+<script src="../../js/lesson.js"></script>
+</body>
+</html>

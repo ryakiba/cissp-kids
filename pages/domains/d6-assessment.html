@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D6 セキュリティの評価とテスト | CISSPなかよしアカデミー</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/features.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img src="../../assets/characters/mamorun.svg" alt="">CISSPなかよしアカデミー</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="../../index.html">ホーム</a>
+      <a href="../../index.html#domains" aria-current="page">8つのドメイン</a>
+      <a href="../../glossary.html">用語集</a>
+      <a href="../../attacks.html">攻撃と対策</a>
+      <a href="../../quiz.html">クイズ</a>
+      <a href="../../characters.html">なかま</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../index.html">ホーム</a> › <a href="../../index.html#domains">8つのドメイン</a> › D6</p>
+  <h1>D6 セキュリティの評価とテスト <small>(試験の約12%)</small></h1>
+
+  <div class="say">
+    <img src="../../assets/characters/mamorun.svg" alt="まもるん">
+    <div class="bubble">守りを作ったら「<b>本当に効いてる?</b>」を確かめよう。<b>健康診断</b>みたいに、定期的に調べて、結果を経営に伝えるのが大事だよ。</div>
+  </div>
+
+  <article class="lesson">
+    <h2>1. 評価と監査の種類</h2>
+    <table class="simple">
+      <tr><th>種類</th><th>だれが</th><th>特徴</th></tr>
+      <tr><td>内部監査</td><td>自社の担当</td><td>改善目的。独立性は相対的に低い</td></tr>
+      <tr><td>外部監査</td><td>外部の監査法人</td><td>客観的</td></tr>
+      <tr><td>第三者監査</td><td>顧客・規制当局など</td><td>契約・法令に基づく</td></tr>
+    </table>
+    <p><b>監査人の独立性</b>が大切。結果は<b>経営層</b>に報告し、改善まで追跡します。</p>
+    <table class="simple">
+      <tr><th>報告書</th><th>対象</th><th>配布</th></tr>
+      <tr><td>SOC 1</td><td>財務報告に関わる内部統制</td><td>限定</td></tr>
+      <tr><td>SOC 2</td><td>セキュリティ・可用性・完全性・機密性・プライバシー</td><td>限定(NDA)</td></tr>
+      <tr><td>SOC 3</td><td>SOC 2の要約</td><td><b>一般公開OK</b></td></tr>
+    </table>
+    <p><b>Type I</b>=ある時点の設計 / <b>Type II</b>=一定期間の運用の有効性。<a href="../../glossary.html#soc-reports">用語集で見る</a></p>
+    <p>SOC報告書は、委託先を評価する時の定番資料。<b>Type II</b>と<b>SOC 3</b>の違いは出題されやすい!</p>
+  </article>
+
+  <article class="lesson">
+    <h2>2. 脆弱性診断とペネトレーションテスト</h2>
+    <p>図解は <a href="../../glossary.html#vuln-vs-pentest">用語集:脆弱性診断とペンテスト</a> へ。</p>
+    <table class="simple">
+      <tr><th></th><th>脆弱性診断</th><th>ペンテスト</th></tr>
+      <tr><td>目的</td><td>弱点を<b>広く見つける</b></td><td>弱点を<b>実際に突いて</b>被害を実証</td></tr>
+      <tr><td>方法</td><td>ツールで自動スキャン中心</td><td>人の手による攻撃</td></tr>
+      <tr><td>リスク</td><td>低い</td><td>高い(停止の可能性)</td></tr>
+    </table>
+    <ul>
+      <li>ペンテストの流れ:<b>計画・合意 → 偵察 → スキャン → 侵入 → 権限昇格・横展開 → 報告</b></li>
+      <li><b>必ず書面で許可</b>(範囲・期間・ルール)。許可なしは違法</li>
+      <li>種類:<b>ブラックボックス</b>(情報なし)/ <b>グレー</b>(一部)/ <b>ホワイト</b>(全情報)。<b>レッドチーム</b>(攻撃)・<b>ブルーチーム</b>(防御)・<b>パープル</b>(協力)</li>
+      <li><b>CVSS</b>:脆弱性の深刻度を0〜10で表す共通の物差し。<b>CVE</b>:脆弱性の識別番号</li>
+    </ul>
+  </article>
+
+  <article class="lesson">
+    <h2>3. ソフトウェアとコントロールのテスト</h2>
+    <table class="simple">
+      <tr><th>手法</th><th>内容</th></tr>
+      <tr><td>静的解析(SAST)</td><td>コードを動かさず読む</td></tr>
+      <tr><td>動的解析(DAST)</td><td>動かして外から攻撃的に試す</td></tr>
+      <tr><td>ファジング</td><td>でたらめな入力を大量に与えて異常を探す</td></tr>
+      <tr><td>誤用ケーステスト</td><td>「悪用」の観点でテストケースを作る</td></tr>
+      <tr><td>合成トランザクション</td><td>疑似的な操作を定期的に実行して監視</td></tr>
+      <tr><td>RUM</td><td>実際の利用者の操作から計測</td></tr>
+      <tr><td>リグレッションテスト</td><td>変更で壊れていないか確認</td></tr>
+      <tr><td>カバレッジ</td><td>どこまでテストしたかの割合</td></tr>
+    </table>
+    <p><b>ログの確認</b>・<b>アカウントの棚卸し</b>・<b>バックアップの検証</b>・<b>トレーニング</b>も評価の対象です。</p>
+  </article>
+
+  <article class="lesson">
+    <h2>4. BCP・DRのテストの段階</h2>
+    <div data-gloss="bcp"></div>
+    <table class="simple">
+      <tr><th>テスト</th><th>内容</th><th>影響</th></tr>
+      <tr><td>読み合わせ(チェックリスト)</td><td>計画書を確認</td><td>なし</td></tr>
+      <tr><td>ウォークスルー</td><td>関係者が机上で手順をたどる</td><td>なし</td></tr>
+      <tr><td>シミュレーション</td><td>シナリオで判断・連携を訓練</td><td>小</td></tr>
+      <tr><td>並行テスト</td><td>代替サイトを動かすが本番は継続</td><td>小〜中</td></tr>
+      <tr><td>完全中断テスト</td><td>本番を止めて切り替える</td><td>大(最も現実的だが危険)</td></tr>
+    </table>
+  </article>
+
+  <article class="lesson">
+    <h2>5. 測定と報告</h2>
+    <div class="say right">
+      <img src="../../assets/characters/houri.svg" alt="ほうりちゃん">
+      <div class="bubble">結果は<b>経営層に分かる言葉</b>で!技術用語ばかりでは、判断してもらえないわ。</div>
+    </div>
+    <ul>
+      <li><b>KPI</b>(成果の指標:パッチ適用率など)/ <b>KRI</b>(リスクの兆候:未対応の高リスク脆弱性数など)</li>
+      <li><b>管理レビュー</b>:経営層が定期的に評価し、予算・方針に反映(<b>PDCA</b>)</li>
+      <li>発見事項は<b>リスクで優先順位</b>をつけ、是正を追跡する</li>
+    </ul>
+    <div class="box cissp"><p class="label">🎓 CISSPでは</p><p>監査・評価の目的は<b>責任の追及ではなく、事業目標に沿ったリスク低減</b>。最初に確認するのは<b>範囲と許可</b>。</p></div>
+  </article>
+
+  <details class="quiz"><summary>🧩 クイズ:ある期間にわたって統制が有効に運用されていたかを示すのは?</summary><p>答え:<b>SOC 2 Type II</b>。</p></details>
+  <details class="quiz"><summary>🧩 クイズ:でたらめな入力で異常を探す手法は?</summary><p>答え:<b>ファジング</b>。</p></details>
+  <details class="quiz"><summary>🧩 クイズ:ペンテストを始める前に、まず必要なものは?</summary><p>答え:<b>書面による許可(範囲・ルールの合意)</b>。</p></details>
+
+  <div class="pager"><a class="btn" href="d5-iam.html">← D5 IAM</a><a class="btn" href="d7-operations.html">D7 運用 →</a></div>
+</main>
+<footer class="site-footer"><div class="wrap">CISSPなかよしアカデミー(非公式の学習サイトです)</div></footer>
+<script src="../../js/diagram.js"></script>
+<script src="../../js/glossary-data.js"></script>
+<script src="../../js/attacks-data.js"></script>
+<script src="../../js/lesson.js"></script>
+</body>
+</html>

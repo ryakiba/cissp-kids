@@ -1,0 +1,115 @@
+/* CISSPなかよしアカデミー 共通スタイル */
+:root {
+  --bg: #fffaf0;
+  --ink: #2b3a55;
+  --muted: #5d6b85;
+  --card: #ffffff;
+  --line: #e7dfcf;
+
+  /* キャラクター・テーマカラー */
+  --mamorun: #7cc4ff;  --mamorun-d: #3b82c4;  /* 案内役 */
+  --packet:  #ffe27a;  --packet-d:  #d4a017;  /* ネットワーク */
+  --chippy:  #9be8b8;  --chippy-d:  #2f8a57;  /* コンピュータ */
+  --kagi:    #ffd98f;  --kagi-d:    #c98a1a;  /* 認証・暗号 */
+  --houri:   #d9c0ff;  --houri-d:   #8a5cd6;  /* コンプライアンス */
+  --bug:     #9b7be0;  --bug-d:     #5b3a8a;  /* 悪役 */
+
+  --radius: 20px;
+  --shadow: 0 4px 0 rgba(43, 58, 85, .12);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Hiragino Maru Gothic ProN", "Zen Maru Gothic", "Yu Gothic", "Meiryo", sans-serif;
+  line-height: 1.85;
+  font-size: 17px;
+}
+img { max-width: 100%; height: auto; }
+a { color: var(--mamorun-d); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--houri-d); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+/* ヘッダー */
+.site-header { background: #fff; border-bottom: 4px solid var(--mamorun); }
+.site-header .wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
+.brand img { width: 44px; }
+.nav { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.nav a { padding: 6px 14px; border-radius: 999px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: .95rem; }
+.nav a:hover, .nav a[aria-current="page"] { background: var(--mamorun); }
+
+/* ヒーロー */
+.hero { padding: 40px 0 24px; }
+.hero .wrap { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.hero img { width: 200px; flex: none; }
+.hero h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.3; margin: 0 0 8px; }
+.hero p { margin: 0 0 16px; color: var(--muted); }
+
+.btn { display: inline-block; padding: 12px 26px; border-radius: 999px; background: var(--mamorun-d); color: #fff; font-weight: 800; text-decoration: none; box-shadow: var(--shadow); }
+.btn:hover { transform: translateY(1px); box-shadow: 0 3px 0 rgba(43, 58, 85, .12); }
+
+/* セクション */
+section.block { padding: 28px 0; }
+h2.sec { font-size: 1.5rem; margin: 0 0 6px; }
+.sec-lead { margin: 0 0 18px; color: var(--muted); }
+
+/* カード */
+.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.card { background: var(--card); border: 3px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); text-decoration: none; color: inherit; display: block; }
+.card img { width: 84px; display: block; margin: 0 auto 8px; }
+.card h3 { margin: 0 0 4px; font-size: 1.1rem; text-align: center; }
+.card p { margin: 0; font-size: .92rem; color: var(--muted); }
+a.card:hover { transform: translateY(-3px); }
+.card.soon { opacity: .6; border-style: dashed; }
+.card .tag { display: inline-block; font-size: .75rem; padding: 0 10px; border-radius: 999px; background: #eee; margin-bottom: 6px; }
+
+.card.t-packet  { border-color: var(--packet-d);  background: #fffbe6; }
+.card.t-chippy  { border-color: var(--chippy-d);  background: #effbf4; }
+.card.t-kagi    { border-color: var(--kagi-d);    background: #fff6e3; }
+.card.t-houri   { border-color: var(--houri-d);   background: #f7f1ff; }
+.card.t-mamorun { border-color: var(--mamorun-d); background: #eef7ff; }
+
+/* ドメインマップ(番号つき) */
+.domain { position: relative; padding-top: 30px; }
+.domain .num { position: absolute; top: -12px; left: 14px; background: var(--ink); color: #fff; border-radius: 999px; padding: 0 14px; font-weight: 800; font-size: .9rem; }
+
+/* レッスンページ */
+.lesson { background: #fff; border: 3px solid var(--line); border-radius: var(--radius); padding: 24px; margin: 24px 0; box-shadow: var(--shadow); }
+.lesson h2 { margin-top: 0; padding-left: 12px; border-left: 8px solid var(--packet-d); }
+.crumbs { font-size: .9rem; color: var(--muted); padding-top: 14px; }
+
+/* ふきだし */
+.say { display: flex; gap: 14px; align-items: flex-start; margin: 18px 0; }
+.say img { width: 84px; flex: none; }
+.say .bubble { position: relative; background: #fff; border: 3px solid var(--ink); border-radius: 18px; padding: 10px 16px; }
+.say .bubble::before { content: ""; position: absolute; left: -12px; top: 22px; width: 18px; height: 18px; background: #fff; border-left: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: rotate(45deg); }
+.say.right { flex-direction: row-reverse; }
+.say.right .bubble::before { left: auto; right: -12px; transform: rotate(-135deg); }
+@media (max-width: 520px) { .say img { width: 60px; } }
+
+/* ボックス */
+.box { border-radius: 16px; padding: 14px 18px; margin: 16px 0; border: 3px solid; }
+.box > :first-child { margin-top: 0; } .box > :last-child { margin-bottom: 0; }
+.box.remember { background: #fff9d6; border-color: var(--packet-d); }
+.box.cissp    { background: #eef7ff; border-color: var(--mamorun-d); }
+.box.warn     { background: #f4ecff; border-color: var(--bug-d); }
+.box .label { font-weight: 800; }
+
+table.simple { width: 100%; border-collapse: collapse; margin: 12px 0; }
+table.simple th, table.simple td { border: 2px solid var(--line); padding: 8px 10px; text-align: left; }
+table.simple th { background: #f6f1e4; }
+
+/* クイズ */
+details.quiz { background: #f2fbf6; border: 3px solid var(--chippy-d); border-radius: 16px; padding: 12px 18px; margin: 16px 0; }
+details.quiz summary { cursor: pointer; font-weight: 800; }
+
+.pager { display: flex; justify-content: space-between; gap: 12px; margin: 28px 0; flex-wrap: wrap; }
+
+.site-footer { margin-top: 40px; padding: 24px 0; border-top: 4px solid var(--mamorun); background: #fff; color: var(--muted); font-size: .9rem; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

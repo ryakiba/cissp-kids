@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t">
+  <title id="t">まもるん(盾の妖精・案内役)</title>
+  <ellipse cx="100" cy="192" rx="48" ry="6" fill="#000" opacity=".08"/>
+  <!-- arms -->
+  <circle cx="26" cy="112" r="12" fill="#7cc4ff" stroke="#3b82c4" stroke-width="4"/>
+  <circle cx="174" cy="112" r="12" fill="#7cc4ff" stroke="#3b82c4" stroke-width="4"/>
+  <!-- body (shield) -->
+  <path d="M100 18 L170 44 V104 C170 146 140 174 100 190 C60 174 30 146 30 104 V44 Z"
+        fill="#7cc4ff" stroke="#3b82c4" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M100 32 L156 52 V104 C156 138 132 160 100 174 C68 160 44 138 44 104 V52 Z" fill="#a9dcff"/>
+  <!-- star -->
+  <path d="M100 48 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1z" fill="#ffd84d" stroke="#e0a800" stroke-width="2" stroke-linejoin="round"/>
+  <!-- face -->
+  <circle cx="76" cy="110" r="8" fill="#2b3a55"/><circle cx="124" cy="110" r="8" fill="#2b3a55"/>
+  <circle cx="79" cy="107" r="3" fill="#fff"/><circle cx="127" cy="107" r="3" fill="#fff"/>
+  <ellipse cx="62" cy="126" rx="9" ry="6" fill="#ff9fb5" opacity=".8"/>
+  <ellipse cx="138" cy="126" rx="9" ry="6" fill="#ff9fb5" opacity=".8"/>
+  <path d="M88 124 Q100 138 112 124" fill="none" stroke="#2b3a55" stroke-width="4" stroke-linecap="round"/>
+</svg>

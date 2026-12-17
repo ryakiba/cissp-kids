@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>コンピュータのきほん | CISSPなかよしアカデミー</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/features.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img src="../../assets/characters/mamorun.svg" alt="">CISSPなかよしアカデミー</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="../../index.html">ホーム</a>
+      <a href="../../index.html#basics" aria-current="page">4つの基礎</a>
+      <a href="../../glossary.html">用語集</a>
+      <a href="../../attacks.html">攻撃と対策</a>
+      <a href="../../quiz.html">クイズ</a>
+      <a href="../../characters.html">なかま</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../index.html">ホーム</a> › 4つの基礎 › コンピュータ</p>
+  <h1>コンピュータのきほん</h1>
+
+  <article class="lesson">
+    <h2>コンピュータは「お料理のお店」</h2>
+    <div class="say">
+      <img src="../../assets/characters/chippy.svg" alt="チップちゃん">
+      <div class="bubble">わたしはチップちゃん!コンピュータの中の部品を、お料理のお店にたとえて紹介するね。</div>
+    </div>
+    <table class="simple">
+      <tr><th>部品</th><th>たとえると</th><th>はたらき</th></tr>
+      <tr><td>CPU</td><td>料理人</td><td>命令を読んで計算する頭脳</td></tr>
+      <tr><td>メモリ(RAM)</td><td>調理台</td><td>作業中のデータを置く。電源を切ると消える(揮発性)</td></tr>
+      <tr><td>ストレージ(SSD/HDD)</td><td>倉庫</td><td>データを保存する。電源を切っても残る</td></tr>
+      <tr><td>OS</td><td>店長</td><td>部品とアプリの仲立ち、資源の割り当て</td></tr>
+      <tr><td>アプリケーション</td><td>お客さんの注文</td><td>ユーザーがやりたいこと</td></tr>
+    </table>
+    <div class="box cissp"><p class="label">🎓 CISSPでは</p><p>メモリは<b>揮発性</b>なので、インシデント対応では<b>メモリの証拠を先に取る</b>。ROM/ファームウェアは電源を切っても残るため、書き換えられると深刻(<a href="../../glossary.html#tpm-hsm">TPM・セキュアブート</a>で守る)。</p></div>
+  </article>
+
+  <article class="lesson">
+    <h2>OSとリング(権限のしくみ)</h2>
+    <div class="say right">
+      <img src="../../assets/characters/mamorun.svg" alt="まもるん">
+      <div class="bubble">OSの心臓部「カーネル」は、いちばん内側で守られているよ。アプリが勝手に触れないようにするのがセキュリティの基本!</div>
+    </div>
+    <p>プログラムの動く場所は「内側ほど強い権限」。ふつうのアプリは外側(Ring 3)で動き、カーネル(Ring 0)の力を借りたいときは決まった入口(システムコール)からお願いします。</p>
+    <p>👉 <a href="../../glossary.html#ring-model">用語集:リングモデルとカーネル(図解)</a> / <a href="../../glossary.html#virtualization">仮想化(図解)</a></p>
+    <div class="box remember"><p class="label">⭐ おぼえよう</p><p>プロセス(動いているプログラム)どうしを分けて、おたがいのメモリをのぞけないようにするのがOSの大事な仕事。</p></div>
+  </article>
+
+  <article class="lesson">
+    <h2>ソフトウェアの安全な作り方</h2>
+    <div class="say">
+      <img src="../../assets/characters/warui-bug.svg" alt="ワルバグ">
+      <div class="bubble">プログラムのミス(バグ)は、ぼくの入り口さ。入力チェックがないところをねらうよ〜!</div>
+    </div>
+    <div class="box warn"><p class="label">⚠️ 代表的な穴</p><p>入力のチェック不足 → <a href="../../attacks.html#sqli">SQLインジェクション</a>、<a href="../../attacks.html#xss">XSS</a>、<a href="../../attacks.html#bof">バッファオーバーフロー</a></p></div>
+    <p>だから、早い段階からセキュリティを入れる<a href="../../glossary.html#devsecops">シフトレフト</a>が大事です。</p>
+  </article>
+
+  <details class="quiz"><summary>🧩 クイズ:電源を切ると内容が消えるのは?</summary><p>答え:<b>メモリ(RAM)</b>。揮発性だよ。</p></details>
+  <details class="quiz"><summary>🧩 クイズ:OSの中心で、最も強い権限を持つのは?</summary><p>答え:<b>カーネル(Ring 0)</b>。</p></details>
+
+  <div class="pager"><a class="btn" href="network.html">← ネットワーク</a><a class="btn" href="security.html">セキュリティ →</a></div>
+</main>
+<footer class="site-footer"><div class="wrap">CISSPなかよしアカデミー(非公式の学習サイトです)</div></footer>
+</body>
+</html>
